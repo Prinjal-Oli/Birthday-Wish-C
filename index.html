@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Wishes for the Future</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .scroll-container {
+            flex: 1;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .scroll-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+        }
+
+        .scroll-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .pages-wrapper {
+            display: flex;
+            height: 100%;
+            width: max-content;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .page {
+            min-width: 90vw;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+            border-radius: 20px;
+            padding: 40px;
+            scroll-snap-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            animation: pageSlide 0.6s ease-out;
+        }
+
+        @keyframes pageSlide {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .page-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .page h2 {
+            font-size: 2.2em;
+            color: #667eea;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .page-text {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .page-image {
+            width: 100%;
+            max-width: 350px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin: 0 auto;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 350px;
+            height: 300px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .upload-input {
+            display: none;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9em;
+        }
+
+        .page-indicator {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: white;
+            transform: scale(1.3);
+        }
+
+        .add-page-btn {
+            min-width: 90vw;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 100%);
+            border: 3px dashed rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            scroll-snap-align: center;
+        }
+
+        .add-page-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.2) 100%);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .add-page-btn-icon {
+            font-size: 4em;
+            color: white;
+        }
+
+        .add-page-btn-text {
+            font-size: 1.3em;
+            color: white;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .page {
+                min-width: 95vw;
+                padding: 25px;
+            }
+
+            .page h2 {
+                font-size: 1.6em;
+            }
+
+            .page-text {
+                font-size: 1em;
+            }
+
+            .page-image {
+                max-width: 250px;
+                height: 220px;
+            }
+
+            .add-page-btn {
+                min-width: 95vw;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.4em;
+            }
+
+            .page {
+                min-width: 100vw;
+                padding: 15px;
+            }
+
+            .page h2 {
+                font-size: 1.3em;
+            }
+
+            .page-text {
+                font-size: 0.95em;
+            }
+
+            .page-image {
+                max-width: 200px;
+                height: 180px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+
+            .controls {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .add-page-btn {
+                min-width: 100vw;
+            }
+        }
+
+        .emoji {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ Best Wishes for Your Future ✨</h1>
+            <p>Scroll through inspiring messages and cherished moments</p>
+        </div>
+
+        <div class="main-content">
+            <div class="scroll-container" id="scrollContainer">
+                <div class="pages-wrapper" id="pagesWrapper">
+                    <!-- Default pages will be added here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💝 May your future be filled with happiness, success, and unforgettable moments! 💝</p>
+        </div>
+    </div>
+
+    <script>
+        // Default wishes data
+        const defaultWishes = [
+            {
+                title: "Dream Big",
+                message: "May you chase your dreams fearlessly and turn them into reality. The future holds endless possibilities waiting for you.",
+                emoji: "🌟"
+            },
+            {
+                title: "Success & Growth",
+                message: "Wishing you continuous growth, endless success, and the wisdom to appreciate every milestone along the way.",
+                emoji: "🚀"
+            },
+            {
+                title: "Health & Happiness",
+                message: "May your days be filled with good health, genuine laughter, and the warmth of loved ones by your side.",
+                emoji: "💪"
+            },
+            {
+                title: "Love & Compassion",
+                message: "May you spread kindness, receive love unconditionally, and build meaningful relationships that last forever.",
+                emoji: "❤️"
+            },
+            {
+                title: "Wisdom & Learning",
+                message: "May every challenge become a lesson, every failure a stepping stone, and every experience enrich your life.",
+                emoji: "📚"
+            }
+        ];
+
+        // Load wishes from localStorage or use defaults
+        function loadWishes() {
+            const stored = localStorage.getItem('wishes');
+            return stored ? JSON.parse(stored) : defaultWishes;
+        }
+
+        // Save wishes to localStorage
+        function saveWishes(wishes) {
+            localStorage.setItem('wishes', JSON.stringify(wishes));
+        }
+
+        let wishes = loadWishes();
+
+        // Render pages
+        function renderPages() {
+            const wrapper = document.getElementById('pagesWrapper');
+            wrapper.innerHTML = '';
+
+            wishes.forEach((wish, index) => {
+                const page = document.createElement('div');
+                page.className = 'page';
+                page.innerHTML = `
+                    <div class="page-content">
+                        <div style="font-size: 3em; text-align: center;">${wish.emoji || '✨'}</div>
+                        <h2>${wish.title}</h2>
+                        <p class="page-text">${wish.message}</p>
+                        ${wish.image ? `<img src="${wish.image}" alt="${wish.title}" class="page-image">` : '<div class="image-placeholder">📸</div>'}
+                    </div>
+                    <div class="controls">
+                        <button class="btn btn-secondary" onclick="addImageToPage(${index})">📸 Add Image</button>
+                        <button class="btn btn-secondary" onclick="removePage(${index})">🗑️ Remove</button>
+                    </div>
+                `;
+                wrapper.appendChild(page);
+            });
+
+            // Add "Create New Page" button
+            const addPageBtn = document.createElement('div');
+            addPageBtn.className = 'add-page-btn';
+            addPageBtn.onclick = createNewPage;
+            addPageBtn.innerHTML = `
+                <div class="add-page-btn-icon">+</div>
+                <div class="add-page-btn-text">Create New Wish</div>
+            `;
+            wrapper.appendChild(addPageBtn);
+
+            updatePageIndicators();
+        }
+
+        // Update page indicators
+        function updatePageIndicators() {
+            // Simple implementation - you can enhance this if needed
+        }
+
+        // Add image to a page
+        function addImageToPage(index) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        wishes[index].image = event.target.result;
+                        saveWishes(wishes);
+                        renderPages();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        // Remove a page
+        function removePage(index) {
+            if (confirm('Are you sure you want to remove this wish?')) {
+                wishes.splice(index, 1);
+                saveWishes(wishes);
+                renderPages();
+            }
+        }
+
+        // Create new page
+        function createNewPage() {
+            const title = prompt('Enter wish title:');
+            if (!title) return;
+
+            const message = prompt('Enter wish message:');
+            if (!message) return;
+
+            const emoji = prompt('Enter an emoji (optional):', '✨');
+
+            wishes.push({
+                title: title,
+                message: message,
+                emoji: emoji || '✨',
+                image: null
+            });
+
+            saveWishes(wishes);
+            renderPages();
+
+            // Auto-scroll to the new page
+            setTimeout(() => {
+                const container = document.getElementById('scrollContainer');
+                container.scrollLeft = container.scrollWidth;
+            }, 100);
+        }
+
+        // Initialize
+        renderPages();
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const container = document.getElementById('scrollContainer');
+            if (e.key === 'ArrowLeft') {
+                container.scrollLeft -= 300;
+            } else if (e.key === 'ArrowRight') {
+                container.scrollLeft += 300;
+            }
+        });
+    </script>
+</body>
+</html>
